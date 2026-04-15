@@ -1,0 +1,57 @@
+{
+  "_comentario": "Exemplo de configuração de Rotinas para Claude.ai",
+
+  "rotinas": [
+    {
+      "nome": "Revisão diária de código",
+      "descricao": "Analisa PRs abertos, cobertura de testes e alertas de segurança. Resume os pontos críticos em um relatório no Notion.",
+      "modelo": "claude-opus-4-6",
+      "modo": "estendido",
+      "gatilho": {
+        "tipo": "agendamento",
+        "cron": "0 9 * * 1-5",
+        "descricao_legivel": "Seg–Sex às 09:00"
+      },
+      "repositorio": "meu-usuario/meu-projeto",
+      "conectores": ["Notion", "GitHub"],
+      "permissoes": ["leitura_repositorio", "escrita_notion"]
+    },
+
+    {
+      "nome": "Revisor automático de Pull Request",
+      "descricao": "Quando um PR é aberto, analisa o diff, verifica padrões de código, sugere melhorias e posta um comentário de revisão.",
+      "modelo": "claude-opus-4-6",
+      "modo": "estendido",
+      "gatilho": {
+        "tipo": "evento_github",
+        "evento": "pull_request",
+        "acoes": ["opened", "synchronize"],
+        "descricao_legivel": "Disparado ao abrir ou atualizar um PR"
+      },
+      "repositorio": "meu-usuario/meu-projeto",
+      "conectores": ["GitHub"],
+      "permissoes": ["leitura_repositorio", "escrita_comentarios_pr"]
+    },
+
+    {
+      "nome": "Gerador de relatório sob demanda",
+      "descricao": "Gera um relatório de métricas do projeto quando acionado por API. Útil para integrar com n8n, Zapier ou scripts internos.",
+      "modelo": "claude-opus-4-6",
+      "modo": "padrao",
+      "gatilho": {
+        "tipo": "api",
+        "metodo": "POST",
+        "endpoint": "https://api.claude.ai/v1/routines/{routine_id}/trigger",
+        "corpo_exemplo": {
+          "repositorio": "meu-usuario/meu-projeto",
+          "periodo": "ultima_semana",
+          "formato": "markdown"
+        },
+        "descricao_legivel": "POST enviado pelo seu código ou ferramenta de automação"
+      },
+      "repositorio": "meu-usuario/meu-projeto",
+      "conectores": ["Notion", "Google Calendar"],
+      "permissoes": ["leitura_repositorio", "escrita_notion", "leitura_calendario"]
+    }
+  ]
+}
